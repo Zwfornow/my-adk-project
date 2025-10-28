@@ -6,6 +6,10 @@ import re
 import random
 
 from .models import ScanRequest, ScanResult, ScanData
+import subprocess
+from typing import Optional, Tuple, Dict, Any
+import json
+import shlex
 
 
 
@@ -197,3 +201,62 @@ def scan_ip_vulnerabilities(ip_address: str, scan_type: str = "quick") -> dict:
     result = ScanResult(status="success", report=report, data=scan_data)
     # 保持与现有代码兼容：返回 dict（可以通过 .dict() 获取序列化结构）
     return result.dict()
+
+
+
+
+def scan_with_dddd(target: str,
+                   binary_path: str = "/Users/zw/实习/dddd-detect/dddd_darwin_arm64",
+                   extra_args: Optional[str] = None,
+                   timeout: int = 300) -> Dict[str, Any]:
+    """使用外部二进制 dddd 进行更系统的扫描。
+
+    参数:
+        target: 要扫描的目标（与 dddd 的 -t 参数兼容）
+        binary_path: dddd 可执行文件路径，默认指向用户 Downloads 下的二进制
+        extra_args: 额外的 CLI 参数字符串（例如: "-o result.txt -ot json"）
+        timeout: 子进程超时时间，默认 300 秒
+
+    返回:
+        dict: 包含 keys: status (success|error), stdout, stderr, parsed (可选)
+    """
+
+    if not target:
+        return {"status": "error", "error_message": "target is required"}
+
+    cmd = [binary_path, "-t", target]
+    if extra_args:
+        # 使用 shlex 拆分额外参数
+        try:
+            cmd.extend(shlex.split(extra_args))
+        except Exception as e:
+            return {"status": "error", "error_message": f"invalid extra_args: {e}"}
+
+    try:
+        completed = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        return {"status": "error", "error_message": "timeout", "details": str(e)}
+    except FileNotFoundError:
+        return {"status": "error", "error_message": f"binary not found: {binary_path}"}
+    except Exception as e:
+        return {"status": "error", "error_message": str(e)}
+
+    out = completed.stdout or ""
+    err = completed.stderr or ""
+    rc = completed.returncode
+
+    result: Dict[str, Any] = {"status": "success" if rc == 0 else "error",
+                              "returncode": rc,
+                              "stdout": out,
+                              "stderr": err}
+
+    # 尝试解析 JSON 输出（如果用户传入 -ot json 或者 dddd 输出 JSON）
+    parsed = None
+    try:
+        parsed = json.loads(out)
+        result["parsed"] = parsed
+    except Exception:
+        # 非 JSON 输出则不解析
+        pass
+
+    return result

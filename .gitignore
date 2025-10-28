@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Local environment files (do NOT commit secrets)
+.env
+.env.local
+.env.*
+*.env
