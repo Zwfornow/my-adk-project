@@ -1,9 +1,0 @@
-{"type":"IPAlive","ip":"127.0.0.1","web":{},"go_poc":{},"am":"ICMP"}
-{"type":"PortScan","ip":"127.0.0.1","port":"7000","web":{},"go_poc":{}}
-{"type":"PortScan","ip":"127.0.0.1","port":"5000","web":{},"go_poc":{}}
-{"type":"PortScan","ip":"127.0.0.1","port":"8000","web":{},"go_poc":{}}
-{"type":"Nmap","ip":"127.0.0.1","port":"7000","protocol":"http","web":{},"go_poc":{}}
-{"type":"Nmap","ip":"127.0.0.1","port":"5000","protocol":"http","web":{},"go_poc":{}}
-{"type":"Nmap","ip":"127.0.0.1","port":"8000","protocol":"tcp","web":{},"go_poc":{}}
-{"type":"Web","web":{"status":"403"},"go_poc":{},"uri":"http://127.0.0.1:5000"}
-{"type":"Web","web":{"status":"403"},"go_poc":{},"uri":"http://127.0.0.1:7000"}

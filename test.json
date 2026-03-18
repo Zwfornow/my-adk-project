@@ -1,0 +1,52 @@
+{
+  "scanning_tasks": [
+    {
+      "task_id": "task_001",
+      "ip": "127.0.0.1",
+      "port": "22,80,443,3306,5432,8000,8080",
+      "domain": "localhost",
+      "last_scan_time": "2025-10-31T10:18:03Z",
+      "security_description": "暂无安全事件"
+    },
+    {
+      "task_id": "task_002",
+      "ip": "8.8.8.8",
+      "port": "53,80,443",
+      "domain": "dns.google",
+      "last_scan_time": "2025-10-30T15:11:41Z",
+      "security_description": "暂无安全事件"
+    },
+    {
+      "task_id": "task_003",
+      "ip": "1.1.1.1",
+      "port": "53,80,443",
+      "domain": "cloudflare-dns.com",
+      "last_scan_time": "2025-10-30T15:12:22Z",
+      "security_description": "暂无安全事件"
+    },
+    {
+      "task_id": "task_004",
+      "ip": "93.184.216.34",
+      "port": "80,443",
+      "domain": "example.com",
+      "last_scan_time": "2025-10-30T15:12:29Z",
+      "security_description": "暂无安全事件"
+    },
+    {
+      "task_id": "task_005",
+      "ip": "142.251.42.14",
+      "port": "80,443,22",
+      "domain": "google.com",
+      "last_scan_time": "2025-10-30T15:17:28Z",
+      "security_description": "暂无安全事件"
+    },
+    {
+      "task_id": "task_006",
+      "ip": "104.16.249.249",
+      "port": "80,443",
+      "domain": "scanme.nmap.org",
+      "last_scan_time": "2025-10-30T15:12:55Z",
+      "security_description": "暂无安全事件"
+    }
+  ]
+}

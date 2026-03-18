@@ -14,3 +14,14 @@ wheels/
 .env.local
 .env.*
 *.env
+
+# dddd 扫描报告目录
+dddd_report/
+
+# 其他临时扫描结果文件
+dddd_scan_*.json
+dddd_scan_*.txt
+debug_scan_result.json
+test_*.json
+test_*.txt
+result.txt
